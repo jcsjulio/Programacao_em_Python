@@ -98,9 +98,9 @@ def calcular_custo(tipo_embalagem, destino, distancia):
     # 4. Aplica o fator operacional (2.6% ou 3.7%)
     custo = frete_base * (1 + fator)
 
-    valor = ((altura * largura * profundidade) * peso_real * distancia * tarifa_kg_km)* (1 + fator)
+    #valor = ((altura * largura * profundidade) * peso_real * distancia * tarifa_kg_km)* (1 + fator)
 
-    print( "**********valor da tarifa", valor)
+    #print( "**********valor da tarifa", valor)
 
 
 

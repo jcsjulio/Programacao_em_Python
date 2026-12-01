@@ -75,25 +75,39 @@ def calcular_custo(tipo_embalagem, destino, distancia):
         altura = mod_inputs.recebe_float("Altura (m): ")
         largura = mod_inputs.recebe_float("Largura (m): ")
         profundidade = mod_inputs.recebe_float("Profundidade (m): ")
-        fator = 0.026
+        fator = 0.015
     else:
         console.print("[bold]Embalagem Container[/bold]")
         console.print("Unidades: altura, largura e profundidade em centimetros.")
-        altura = mod_inputs.recebe_float("Altura (cm): ")
-        largura = mod_inputs.recebe_float("Largura (cm): ")
-        profundidade = mod_inputs.recebe_float("Profundidade (cm): ")
-        fator = 0.037
+        altura = mod_inputs.recebe_float("Altura (cm): ") / 100
+        largura = mod_inputs.recebe_float("Largura (cm): ") / 100
+        profundidade = mod_inputs.recebe_float("Profundidade (cm): ") / 100
+        fator = 0.026
 
-    peso = mod_inputs.recebe_float("Peso (kg): ")
+    peso_real = mod_inputs.recebe_float("Peso (kg): ")
 
-    custo = (altura * largura * profundidade * peso) * (1 + fator)
-    custo *= 1 + (distancia * 9.8)
+    # 1. Calcula o volume (m³) e o peso cubado (padrão rodoviário = 300)
+    volume = altura * largura * profundidade
+    peso_cubado = volume * 166.67
+
+    # 2. A transportadora cobra pelo MAIOR peso (real ou cubado)
+    peso_taxavel = max(peso_real, peso_cubado)
+
+    # 3. Tarifa base (ex: R$ 0,02 por kg a cada km rodado)
+    #tarifa_km_kg = 0.02
+    #frete_base = peso_taxavel * distancia * #tarifa_km_kg
+    custo = peso_taxavel * distancia * fator 
+
+
+    # 4. Aplica o fator de custo operacional (26% ou 37%)
+    #custo = frete_base * fator
 
     detalhes = (
         f"[bold]Origem:[/bold] {ORIGEM}\n"
         f"[bold]Destino:[/bold] {destino}\n"
         f"[bold]Distancia:[/bold] {distancia} KM\n"
-        f"[bold]Peso:[/bold] {peso:.2f} kg\n"
+        f"[bold]Peso Real:[/bold] {peso_real:.2f} kg | [bold]Cubado:[/bold] {peso_cubado:.2f} kg\n"
+        f"[bold]Peso Cobrado:[/bold] {peso_taxavel:.2f} kg\n"
         f"[bold]Fator operacional:[/bold] {fator:.2f}\n"
         f"[bold green]Custo do frete: R$ {custo:.2f}[/bold green]"
     )
