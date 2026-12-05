@@ -1,5 +1,8 @@
-import mod_msg, mod_inputs, calculadora, frete, limpatela
-
+import calculadora
+import frete
+import limpatela
+import mod_inputs
+import mod_msg
 
 
 def recebe_opcao():
@@ -8,9 +11,10 @@ def recebe_opcao():
         mod_msg.msg_inicial()
         mod_msg.msg_menu_principal2()
         opcao = mod_inputs.recebe_int("Digite uma opção do menu: ")
+
         match opcao:
             case 0:
-                print("Sair do programa")
+                print("Saindo do programa...")
                 break
             case 1:
                 limpatela.limpar_tela()
@@ -21,10 +25,9 @@ def recebe_opcao():
                 mod_msg.msg_inicial()
                 frete.main()
             case _:
-                limpatela.limpar_tela()
-                mod_msg.msg_inicial()
-                print("opção invalida")
+                print("Opção inválida! Escolha 1, 2 ou 0.")
+                input("Pressione ENTER para continuar...")
+
+
 def main():
-    
-    #mod_msg.msg_menu_principal2()
-    recebe_opcao() 
+    recebe_opcao()

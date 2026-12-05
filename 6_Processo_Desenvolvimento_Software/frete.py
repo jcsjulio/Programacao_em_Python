@@ -1,12 +1,13 @@
-import mod_inputs
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
-
+import mod_inputs
 
 console = Console()
 
 ORIGEM = "Viracopos"
+FATOR_CUBAGEM = 166.67
+LARGURA_PADRAO = 68
 
 DESTINOS = {
     1: ("Congonhas-SP", 102),
@@ -14,71 +15,70 @@ DESTINOS = {
     3: ("Campo de Marte-SP", 98),
     4: ("Pinto Martins-CE", 2922),
     5: ("Eduardo Gomes-AM", 6294),
-
 }
 
 
 def exibir_aeroportos():
-    tabela = Table(title="Tabela de Aeroportos x Distancia")
-    tabela.add_column("Aeroporto de Origem", justify="center")
-    tabela.add_column("Aeroporto de Destino")
-    tabela.add_column("Distancia")
+    tabela = Table(
+        title="[bold cyan]Tabela de Aeroportos x Distância[/bold cyan]",
+        border_style="bright_blue",
+        header_style="bold bright_cyan",
+        width=LARGURA_PADRAO,
+    )
+    tabela.add_column("Aeroporto de Origem", justify="center", style="bold white")
+    tabela.add_column("Aeroporto de Destino", style="white")
+    tabela.add_column("Distância", justify="right", style="bold green")
 
     destinos = list(DESTINOS.values())
     linha_central = len(destinos) // 2
 
     for indice, (nome, distancia) in enumerate(destinos):
-        if indice == linha_central:
-            origem = ORIGEM
-        else:
-            origem = ""
-            
+        origem = ORIGEM if indice == linha_central else ""
         tabela.add_row(origem, nome, f"{distancia} KM")
-
 
     console.print(tabela)
 
 
 def escolher_destino():
     exibir_aeroportos()
-    console.print("\n[bold]Escolha o aeroporto de destino:[/bold]")
+    console.print("\n[bold cyan]Escolha o aeroporto de destino:[/bold cyan]")
     for numero, (nome, distancia) in DESTINOS.items():
-        console.print(f"[cyan][{numero}][/cyan] {nome} - {distancia} KM")
-    console.print("[red][0][/red] Voltar")
+        console.print(f"[bold cyan][{numero}][/bold cyan] {nome} - [green]{distancia} KM[/green]")
+    console.print("[bold red][0][/bold red] Voltar ao Menu Principal")
 
     while True:
-        opcao = mod_inputs.recebe_int("Digite o numero do destino: ")
+        opcao = mod_inputs.recebe_int("Digite o número do destino: ")
         if opcao == 0:
             return None
         if opcao in DESTINOS:
             return DESTINOS[opcao]
-        console.print("[bold red]Opcao invalida! Escolha um destino de 1 a 5.[/bold red]")
+        console.print("[bold red]Opção inválida! Escolha um destino de 1 a 5.[/bold red]")
 
 
 def escolher_embalagem():
-    console.print("\n[bold]Tipo de embalagem:[/bold]")
-    console.print("[cyan][1][/cyan] Embalagem Caixa Papelao")
-    console.print("[cyan][2][/cyan] Embalagem Container")
-    console.print("[red][0][/red] Voltar")
+    console.print("\n[bold cyan]Tipo de embalagem:[/bold cyan]")
+    console.print("[bold cyan][1][/bold cyan] Embalagem Caixa Papelão")
+    console.print("[bold cyan][2][/bold cyan] Embalagem Container")
+    console.print("[bold red][0][/bold red] Voltar ao Menu Principal")
 
     while True:
         opcao = mod_inputs.recebe_int("Digite o tipo de embalagem: ")
         if opcao in (0, 1, 2):
             return opcao
-        console.print("[bold red]Opcao invalida! Escolha 1, 2 ou 0.[/bold red]")
+        console.print("[bold red]Opção inválida! Escolha 1, 2 ou 0.[/bold red]")
 
 
 def calcular_custo(tipo_embalagem, destino, distancia):
     if tipo_embalagem == 1:
-        console.print("[bold]Embalagem Caixa Papelao[/bold]")
-        console.print("Unidades: altura, largura e profundidade em metros.")
+        console.print("\n[bold cyan]Embalagem Caixa Papelão[/bold cyan]")
+        console.print("[dim]Unidades: altura, largura e profundidade em metros.[/dim]")
         altura = mod_inputs.recebe_float("Altura (m): ")
         largura = mod_inputs.recebe_float("Largura (m): ")
         profundidade = mod_inputs.recebe_float("Profundidade (m): ")
         fator = 0.015
     else:
-        console.print("[bold]Embalagem Container[/bold]")
-        console.print("Unidades: altura, largura e profundidade em centimetros.")
+        console.print("\n[bold cyan]Embalagem Container[/bold cyan]")
+        console.print("[dim]Unidades: altura, largura e profundidade em centímetros.[/dim]")
         altura = mod_inputs.recebe_float("Altura (cm): ") / 100
         largura = mod_inputs.recebe_float("Largura (cm): ") / 100
         profundidade = mod_inputs.recebe_float("Profundidade (cm): ") / 100
@@ -86,41 +86,44 @@ def calcular_custo(tipo_embalagem, destino, distancia):
 
     peso_real = mod_inputs.recebe_float("Peso (kg): ")
 
-    # 1. Calcula o volume (m³) e o peso cubado (padrão rodoviário = 300)
+    # Calcula volume (m³), peso cubado e peso taxável (maior entre real e cubado)
     volume = altura * largura * profundidade
-    peso_cubado = volume * 166.67
-
-    # 2. A transportadora cobra pelo MAIOR peso (real ou cubado)
+    peso_cubado = volume * FATOR_CUBAGEM
     peso_taxavel = max(peso_real, peso_cubado)
-
-    # 3. Tarifa base (ex: R$ 0,02 por kg a cada km rodado)
-    #tarifa_km_kg = 0.02
-    #frete_base = peso_taxavel * distancia * #tarifa_km_kg
-    custo = peso_taxavel * distancia * fator 
-
-
-    # 4. Aplica o fator de custo operacional (26% ou 37%)
-    #custo = frete_base * fator
+    custo = peso_taxavel * distancia * fator
 
     detalhes = (
-        f"[bold]Origem:[/bold] {ORIGEM}\n"
-        f"[bold]Destino:[/bold] {destino}\n"
-        f"[bold]Distancia:[/bold] {distancia} KM\n"
-        f"[bold]Peso Real:[/bold] {peso_real:.2f} kg | [bold]Cubado:[/bold] {peso_cubado:.2f} kg\n"
-        f"[bold]Peso Cobrado:[/bold] {peso_taxavel:.2f} kg\n"
-        f"[bold]Fator operacional:[/bold] {fator:.2f}\n"
+        f"[bold cyan]Origem:[/bold cyan] {ORIGEM}\n"
+        f"[bold cyan]Destino:[/bold cyan] {destino}\n"
+        f"[bold cyan]Distância:[/bold cyan] {distancia} KM\n"
+        f"[bold cyan]Volume:[/bold cyan] {volume:.4f} m³\n"
+        f"[bold cyan]Peso Real:[/bold cyan] {peso_real:.2f} kg | [bold cyan]Cubado:[/bold cyan] {peso_cubado:.2f} kg\n"
+        f"[bold cyan]Peso Cobrado:[/bold cyan] {peso_taxavel:.2f} kg\n"
+        f"[bold cyan]Fator operacional:[/bold cyan] {fator:.3f}\n"
         f"[bold green]Custo do frete: R$ {custo:.2f}[/bold green]"
     )
-    console.print(Panel(detalhes, title="Calculo do Frete", border_style="green", width=60, padding=(1, 4)))
+    console.print(
+        Panel(
+            detalhes,
+            title="[bold green]Cálculo do Frete[/bold green]",
+            border_style="bright_blue",
+            width=LARGURA_PADRAO,
+            padding=(1, 4),
+        )
+    )
 
 
 def main():
     while True:
-        console.print(Panel(
-            "[bold cyan]Calculo de Frete[/bold cyan]\n"
-            f"[bold]Aeroporto de origem:[/bold] {ORIGEM}",
-            border_style="bright_blue"
-        ))
+        console.print(
+            Panel(
+                f"[bold white]Aeroporto de origem:[/bold white] [bold cyan]{ORIGEM}[/bold cyan]",
+                title="[bold green]CÁLCULO DE FRETE[/bold green]",
+                border_style="bright_blue",
+                width=LARGURA_PADRAO,
+                padding=(1, 2),
+            )
+        )
 
         destino = escolher_destino()
         if destino is None:
@@ -135,11 +138,10 @@ def main():
 
         calcular_custo(tipo_embalagem, nome_destino, distancia)
 
-        continuar = mod_inputs.recebe_int("Deseja calcular outro frete? (1-Sim / 0-Nao): ")
+        continuar = mod_inputs.recebe_int("Deseja calcular outro frete? (1-Sim / 0-Não): ")
         if continuar != 1:
             console.print("[yellow]Voltando ao menu principal...[/yellow]\n")
             break
-
 
 
 if __name__ == "__main__":
