@@ -15,7 +15,10 @@ def abrir_calculadora(janela_pai):
     janela_pai.withdraw()
 
     janela_calc = ctk.CTkToplevel(janela_pai)
-    janela_calc.geometry("540x480")
+
+    #janela_calc.geometry("540x480")
+    janela_calc.geometry("540x480+500+150")
+    janela_calc.resizable(False, False)
     janela_calc.title("Calculadora")
     janela_calc.grab_set()
 
@@ -86,9 +89,9 @@ def abrir_calculadora(janela_pai):
     for idx, (rotulo, op) in enumerate(operacoes):
         linha = idx // 2
         coluna = idx % 2
-        btn = ctk.CTkButton(frame_ops,text=rotulo,width=152,height=38,font=("Roboto", 13, "bold"),command=lambda simbolo=op: operar(simbolo),)
+        btn = ctk.CTkButton(frame_ops,text=rotulo,font=("Roboto", 13, "bold"),width=152,height=38,command=lambda simbolo=op: operar(simbolo),)
         btn.grid(row=linha, column=coluna, padx=6, pady=6)
 
-    ctk.CTkButton(janela_calc,text="Voltar ao Menu",width=220,height=38, fg_color="#4a4d52", hover_color="#323438", command=fechar_calc).pack(pady=(16, 10))
+    ctk.CTkButton(janela_calc,text="Voltar ao Menu", font=("Roboto", 15, "bold"),width=220,height=38, fg_color="#075cee", hover_color="#F13131", command=fechar_calc).pack(pady=(16, 10))
 
 

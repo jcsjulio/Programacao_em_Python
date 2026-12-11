@@ -27,7 +27,9 @@ def abrir_frete(janela_pai):
     janela_pai.withdraw()
 
     janela_frete = ctk.CTkToplevel(janela_pai)
-    janela_frete.geometry("640x660")
+    #janela_frete.geometry("500x600")
+    janela_frete.geometry("500x600+500+150")
+    janela_frete.resizable(False, False)
     janela_frete.title("Cálculo de Frete")
     janela_frete.grab_set()
 
@@ -36,7 +38,7 @@ def abrir_frete(janela_pai):
         janela_frete.destroy()
         janela_pai.deiconify()
 
-    janela_frete.protocol("WM_DELETE_WINDOW", fechar_frete)
+    #janela_frete.protocol("WM_DELETE_WINDOW", fechar_frete)
 
     ctk.CTkLabel(janela_frete,text=f"CÁLCULO DE FRETE — ORIGEM: {ORIGEM.upper()}", font=("Roboto", 19, "bold"), ).pack(pady=(16, 8))
 
@@ -66,7 +68,7 @@ def abrir_frete(janela_pai):
     entrada_peso = ctk.CTkEntry(janela_frete, placeholder_text="Peso real (kg)", width=350, height=36, font=("Arial", 14),)
     entrada_peso.pack(pady=6)
 
-    caixa_resumo = ctk.CTkTextbox(janela_frete, width=560, height=160, font=("Consolas", 13))
+    caixa_resumo = ctk.CTkTextbox(janela_frete, width=460, height=160, font=("Consolas", 13))
     caixa_resumo.pack(pady=10)
     caixa_resumo.insert("end", "Preencha os dados e clique em Calcular Frete.")
     caixa_resumo.configure(state="disabled")
@@ -117,6 +119,6 @@ def abrir_frete(janela_pai):
         caixa_resumo.insert("end", resumo)
         caixa_resumo.configure(state="disabled")
 
-    ctk.CTkButton(janela_frete, text="Calcular Frete", width=240, height=40, font=("Roboto", 14, "bold"), command=calcular,).pack(pady=6)
+    ctk.CTkButton(janela_frete, text="Calcular Frete", font=("Roboto", 15, "bold"), width=240, height=40, command=calcular,).pack(pady=6)
 
-    ctk.CTkButton(janela_frete, text="Voltar ao Menu", width=240, height=38, fg_color="#4a4d52", hover_color="#323438", command=fechar_frete,).pack(pady=(4, 14))
+    ctk.CTkButton(janela_frete, text="Voltar ao Menu" , font=("Roboto", 15, "bold"), width=240, height=38, fg_color="#075cee", hover_color="#F13131", command=fechar_frete,).pack(pady=(4, 14))

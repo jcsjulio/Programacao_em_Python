@@ -2,8 +2,8 @@ import customtkinter as ctk
 import menu
 from PIL import Image
 
-EMAIL = ""
-SENHA = ""
+EMAIL = "1"
+SENHA = "1"
 
 
 def Valida_login():
@@ -14,8 +14,8 @@ def Valida_login():
         menu.abrir_menu(janela)
         #status_login.configure(text= "aee conseguiu entrar", text_color="green", font=("roboto", 15,"bold"))
     else:
-        status_login.configure(text= "NOOOOOOOOOOO", text_color="red", font=("roboto", 50,"bold"))
-
+        status_login.configure(text= "Acesso Negado", text_color="red", font=("roboto", 50,"bold"))
+        status_login.after(1000, lambda: status_login.configure(text=""))
 
 
 
@@ -25,7 +25,9 @@ ctk.set_default_color_theme("gold")
 
 janela = ctk.CTk()
 
-janela.geometry("800x500")
+#janela.geometry("500x600")
+janela.geometry("500x600+500+150")
+janela.resizable(False, False)
 
 janela.title("TITULO")
 #***************************
@@ -39,9 +41,9 @@ imagem = ctk.CTkImage(dark_image=Image.open("logo.png"), size=(250,130))
 vizualizar = ctk.CTkLabel(janela, image=imagem, text="")
 vizualizar.pack(pady=10)
 
-email=ctk.CTkEntry(janela,placeholder_text="digita o email ae", width=300, height=50, font=("Arial",20), show="")
+email=ctk.CTkEntry(janela,placeholder_text="Digita o email", width=300, height=50, font=("Arial",20), show="")
 email.pack(pady=10)
-senha=ctk.CTkEntry(janela,placeholder_text="digita a senha ae", width=300, height=50, font=("Arial",20), show="*")
+senha=ctk.CTkEntry(janela,placeholder_text="Digita a senha", width=300, height=50, font=("Arial",20), show="*")
 senha.pack(pady=10)
 
 botao_login=ctk.CTkButton(janela, text="ACESSAR", font=("Roboto", 15,"bold"), width=300, height=50, command=Valida_login).pack(pady=10)
