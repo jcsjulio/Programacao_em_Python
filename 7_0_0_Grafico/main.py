@@ -2,8 +2,8 @@ import customtkinter as ctk
 import menu
 from PIL import Image
 
-EMAIL = "123"
-SENHA = "123"
+EMAIL = ""
+SENHA = ""
 
 
 def Valida_login():
@@ -44,8 +44,7 @@ email.pack(pady=10)
 senha=ctk.CTkEntry(janela,placeholder_text="digita a senha ae", width=300, height=50, font=("Arial",20), show="*")
 senha.pack(pady=10)
 
-botao=ctk.CTkButton(janela, text="ACESSAR", font=("Roboto", 15,"bold"), width=300, height=50, command=Valida_login)
-botao.pack(pady=10)
+botao_login=ctk.CTkButton(janela, text="ACESSAR", font=("Roboto", 15,"bold"), width=300, height=50, command=Valida_login).pack(pady=10)
 
 
 

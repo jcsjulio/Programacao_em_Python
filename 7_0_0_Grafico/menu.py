@@ -1,4 +1,5 @@
 import customtkinter as ctk
+import frete, calculadora
 
 
 
@@ -6,6 +7,7 @@ def abrir_menu(janela_principal):
    
     #janela_principal.destroy()  # Destroi a tela de login 
     janela_principal.withdraw()    # Esconde a tela de login sem destruir
+    
     nova_menu = ctk.CTk()
     nova_menu.geometry("600x500")
     nova_menu.title("Sistema Cota-Fretes")
@@ -16,18 +18,45 @@ def abrir_menu(janela_principal):
     label_bem_vindo = ctk.CTkLabel(nova_menu, text="Bem-vindo ao Menu!", font=("Roboto", 20, "bold"))
     label_bem_vindo.pack(pady=20)
 
-    botao_acao = ctk.CTkButton(nova_menu, text="Clique aqui", fg_color="blue",command=lambda: print("Botão da segunda tela clicado!"))
-    botao_acao.pack(pady=10)
+    botao_frete = ctk.CTkButton(nova_menu, text="Calcula Frete", font=("Roboto", 15, "bold"), width=280, height=46, fg_color="#1f6aa5", hover_color="#144870", command=lambda: frete.abrir_frete(nova_menu),)
+    botao_frete.pack(pady=10)
     
-    botao_acao2 = ctk.CTkButton(nova_menu, text="Clique aqui", fg_color="green", command=lambda: print("Botão da segunda tela clicado!"))
-    botao_acao2.pack(pady=10)
+    botao_calculadora = ctk.CTkButton(nova_menu, text="Calculadora", font=("Roboto", 15, "bold"), width=280, height=46, fg_color="#3aa51f", hover_color="#144870", command=lambda: calculadora.abrir_calculadora(nova_menu),)
+    botao_calculadora.pack(pady=10)
 
-    botao_voltar = ctk.CTkButton(nova_menu, text="Voltar", fg_color="red", command=lambda: (nova_menu.destroy(), janela_principal.deiconify(), print("Botão da segunda tela clicado!")))
-    botao_voltar.pack(pady=10)    
+
+
+    frame_botoes = ctk.CTkFrame(nova_menu, fg_color="transparent")
+    frame_botoes.pack(pady=20, padx=160, fill="x")
+    frame_botoes.grid_columnconfigure((0, 1), weight=1)
     
-    botao_sair = ctk.CTkButton(nova_menu, text="Sair", fg_color="red", hover_color="darkred", command=lambda: (nova_menu.destroy(), janela_principal.deiconify(), print("Botão da segunda tela clicado!")))
-    botao_sair.pack(pady=10)
+    def voltar_login():
+        nova_menu.destroy()
+        janela_principal.deiconify()     
     
+    def sair_sistema():
+        print("Encerrando o sistema...")
+        if nova_menu.winfo_exists():
+            nova_menu.destroy()
+        if janela_principal.winfo_exists():
+            janela_principal.quit()
+            janela_principal.destroy()
+
+
+    botao_voltar = ctk.CTkButton(frame_botoes,text="Voltar",height=38,fg_color="#c92a2a",hover_color="#a61e1e",command=voltar_login,)
+    botao_voltar.grid(row=0, column=0, padx=(0, 8), sticky="ew")
+
+    botao_sair = ctk.CTkButton(frame_botoes,text="Sair",height=38,fg_color="#862e9c",hover_color="#5f3dc4",command=sair_sistema,)
+    botao_sair.grid(row=0, column=1, padx=(8, 0), sticky="ew")
+
+
+
+
+    #botao_voltar = ctk.CTkButton(frame_botoes, text="Voltar", fg_color="red", command=voltar_login)
+    #botao_voltar.grid(row=0, column=0, padx=(0, 6), sticky="ew")    
+    
+    #botao_sair = ctk.CTkButton(frame_botoes, text="Sair", fg_color="red", hover_color="darkred", command=sair_sistema)
+    #botao_sair.grid(row=0, column=1, padx=(6, 0), sticky="ew")
     
     
     nova_menu.mainloop() 
